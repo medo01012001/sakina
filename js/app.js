@@ -398,7 +398,7 @@
   /* ---------- audio: whole-surah files + verse timings (mp3quran.net) ---------- */
   const READERS = {
     hafs: { name: 'سعد الغامدي', label: 'حفص', url: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' },
-    warsh: { name: 'عمر القزابري', label: 'ورش', url: 'https://cdn.mp3quran.net/audio/omar-kazabri/r1/' },
+    warsh: { name: 'العيون الكوشي', label: 'ورش', url: 'https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/' },
   };
   const audio = new Audio();
   audio.preload = 'none';

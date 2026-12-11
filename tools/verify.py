@@ -82,10 +82,10 @@ for key, (v, where) in passages.items():
         print('TIMING COUNT', v['ref'])
 
 for sur in sorted({v['s'] for v, _ in passages.values()}):
-    nh, nw = len(TIMING['30'][str(sur)]), len(TIMING['80'][str(sur)])
+    nh, nw = len(TIMING['30'][str(sur)]), len(TIMING['16'][str(sur)])
     if nh != len(HAFS[str(sur)]) or nw != WCOUNT[sur]:
         bad += 1
-        print(f'SURAH {sur}: Ghamdi {nh} vs Hafs {len(HAFS[str(sur)])}; Kazabri {nw} vs Warsh {WCOUNT[sur]}')
+        print(f'SURAH {sur}: Ghamdi {nh} vs Hafs {len(HAFS[str(sur)])}; Kouchi {nw} vs Warsh {WCOUNT[sur]}')
 
 io.open(CACHE, 'w', encoding='utf-8').write(json.dumps(qc, ensure_ascii=False))
 print(f'\n{len(passages)} passages checked, {bad} problems')

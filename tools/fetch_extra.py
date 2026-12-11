@@ -1,5 +1,5 @@
 # Fetch full Hafs surahs (for Hafs<->Warsh alignment) and verse timings
-# (mp3quran: read 30 = سعد الغامدي حفص, read 80 = عمر القزابري ورش).
+# (mp3quran: read 30 = سعد الغامدي حفص, read 16 = العيون الكوشي ورش).
 # Also adds the EXTRA refs (Quran quoted inside adhkar) to ayat.json.
 # Surahs already fetched are kept; delete hafs_full.json / timing.json to refetch all.
 import json, io, os, urllib.request, time
@@ -11,7 +11,8 @@ EXTRA = ['2:255', '2:285-286', '112:1-4', '113:1-5', '114:1-6', '43:13-14', '1:1
 ayat = json.load(io.open(F_AYAT, encoding='utf-8'))
 load = lambda f, d: json.load(io.open(f, encoding='utf-8')) if os.path.exists(f) else d
 hafs = load(F_HAFS, {})
-timing = load(F_TIME, {'30': {}, '80': {}})
+timing = load(F_TIME, {'30': {}, '16': {}})
+timing.setdefault('16', {}); timing.pop('80', None)
 
 
 def get(u):
@@ -26,14 +27,14 @@ def get(u):
 names = {}
 surahs = sorted({int(k.split(':')[0]) for k in list(ayat) + EXTRA})
 for s in surahs:
-    if str(s) in hafs and str(s) in timing['30'] and str(s) in timing['80']:
+    if str(s) in hafs and str(s) in timing['30'] and str(s) in timing['16']:
         continue
     d = get(f'https://api.alquran.cloud/v1/surah/{s}/quran-uthmani')
     hafs[str(s)] = [a['text'] for a in d['data']['ayahs']]
     names[s] = d['data']['name']
     for r in timing:
         timing[r][str(s)] = [[x['ayah'], x['start_time'], x['end_time']] for x in get(f'https://www.mp3quran.net/api/v3/ayat_timing?surah={s}&read={r}')]
-    print(s, len(hafs[str(s)]), len(timing['30'][str(s)]), len(timing['80'][str(s)]))
+    print(s, len(hafs[str(s)]), len(timing['30'][str(s)]), len(timing['16'][str(s)]))
 
 for ref in EXTRA:
     if ref in ayat:

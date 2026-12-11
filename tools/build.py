@@ -49,7 +49,7 @@ def verse(ref):
         'surah': surah_name(v['surah']),
         'text': [clean_ayah(n, t) for n, t in v['ayat']],
         'th': times('30', s, nums),          # سعد الغامدي — حفص
-        'w': {'a': w['a'], 'text': w['text'], 't': times('80', s, w['a'])},   # ورش + عمر القزابري
+        'w': {'a': w['a'], 'text': w['text'], 't': times('16', s, w['a'])},   # ورش + العيون الكوشي
     }
 
 
