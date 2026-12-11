@@ -499,3 +499,13 @@ body.lock .toast { bottom: calc(30px + var(--safe-b)); }
 .is-warsh { font-family: "KFGQPC Warsh", var(--font-quran); }
 .verse__text.is-warsh { line-height: 2.1; font-size: calc(var(--q-size) * 1.04); }
 .is-warsh .ayah-no { font-family: var(--font-ui); }
+
+/* adhkar that quote the Quran: text pieces + Quran pieces */
+.dhikr__text.has-parts .tpart { display: block; }
+.dhikr__text .qpart {
+  display: block; text-align: center; font-family: var(--font-quran);
+  font-size: calc(var(--d-size) * 1.1); line-height: 2.2; margin: .25em 0;
+}
+.dhikr__text .qpart.is-warsh { font-family: "KFGQPC Warsh", var(--font-quran); }
+.dhikr__text .qpart.basmala { color: var(--c); font-size: calc(var(--d-size) * .95); margin-top: .6em; }
+.dhikr__text .qpart .ayah-no { font-size: .5em; }

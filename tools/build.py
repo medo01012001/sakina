@@ -230,6 +230,60 @@ ADHKAR = [
     dict(id='occasions', name='الشهور والمناسبات', short='المناسبات', icon='crescent', hue=48, items=occasions, when='الهلال، رمضان، العيد، عرفة…'),
 ]
 
+# ------------------------------------------- Quran quoted inside adhkar -> parts
+# A dhikr with 'parts' is shown as plain text pieces {'t'} and Quran pieces {'q'},
+# so the Quran pieces follow the Hafs/Warsh switch. {'b': 1} = basmala before it.
+_MAPL = str.maketrans({'ٱ': 'ا', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ے': 'ي'})
+
+
+def _letters(w):
+    return ''.join(re.findall(r'[ء-ي]', w.translate(_MAPL)))
+
+
+def _from_word(t, start):
+    ws = t.split(' ')
+    i = next(k for k, w in enumerate(ws) if _letters(w) == start)
+    return ' '.join(ws[i:])
+
+
+def T(t):
+    return {'t': t}
+
+
+def Q(ref, b=0, start=None):
+    v = verse(ref)
+    if start:   # quote starts mid-ayah
+        v['text'][0] = _from_word(v['text'][0], start)
+        v['w']['text'][0] = _from_word(v['w']['text'][0], start)
+    d = {'q': v}
+    if b:
+        d['b'] = 1
+    return d
+
+
+_w = json.load(io.open(os.path.join(HERE, 'warsh', 'warshData_v10.json'), encoding='utf-8'))
+_w2730 = next(a['aya_text'] for a in _w if a['sura_no'] == 27 and a['aya_no'] == 30)
+BASMALA = {
+    'hafs': ayat['1:1']['ayat'][0][1].replace('﻿', '').strip(),
+    'warsh': ' '.join(re.sub(r'[\s ]*[٠-٩]+\s*$', '', _w2730).split(' ')[-4:]),
+}
+_t207 = re.sub(r'،?\s*وإذا رَجَعَ.*$', '', clean_dhikr(hisn[207]['ARABIC_TEXT']))
+PARTS = {
+    75: [T('أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ'), Q('2:255')],
+    76: [Q('112:1-4', b=1), Q('113:1-5', b=1), Q('114:1-6', b=1)],
+    100: [Q('2:255')],
+    101: [Q('2:285-286')],
+    71: [Q('2:255')],
+    207: [T('اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ'), Q('43:13-14', start='سبحن'),
+          T(_t207.split('﴾', 1)[1].strip(' ،'))],
+}
+for c in ADHKAR:
+    for x in c['items']:
+        m = re.fullmatch(r'h(\d+)e?', x['id'])
+        if m and int(m.group(1)) in PARTS:
+            x['parts'] = PARTS[int(m.group(1))]
+            x.pop('text', None)
+
 # index of every dhikr for linking emotion -> dua
 allh = {}
 for c in ADHKAR:
@@ -244,7 +298,7 @@ for e in emotions:
         dua_index[did] = allh[did]
 
 # daily verses pool = all emotion verses
-data = {'emotions': emotions, 'adhkar': ADHKAR, 'duaIndex': dua_index,
+data = {'emotions': emotions, 'adhkar': ADHKAR, 'duaIndex': dua_index, 'basmala': BASMALA,
         'sources': {'quran': 'نص المصحف برسم العثماني (Tanzil عبر alquran.cloud)', 'adhkar': 'حصن المسلم — سعيد بن علي بن وهف القحطاني'}}
 
 js = 'window.SAKINA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'

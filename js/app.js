@@ -92,7 +92,19 @@
     </article>`;
   }
 
+  function quranPart(v, b) {
+    const q = qv(v);
+    const w = riwaya === 'warsh' ? ' is-warsh' : '';
+    return (b ? `<span class="qpart basmala${w}">${esc(D.basmala[riwaya])}</span>` : '') +
+      `<span class="qpart${w}"><span class="qb">﴿</span>${q.text.map((t, i) => `${esc(t)} <span class="ayah-no">${ar(q.a[i])}</span>`).join(' ')}<span class="qb">﴾</span></span>`;
+  }
+  const partsText = x => x.parts.map(p => p.t ? p.t
+    : (p.b ? D.basmala[riwaya] + '\n' : '') + '﴿' + qv(p.q).text.join(' ') + '﴾').join('\n');
+
   function dhikrTextHTML(x) {
+    if (x.parts) {
+      return `<p class="dhikr__text has-parts">${x.parts.map(p => p.t ? `<span class="tpart">${esc(p.t)}</span>` : quranPart(p.q, p.b)).join('')}</p>`;
+    }
     if (x.quran) {
       const q = qv(x.quran);
       return `<p class="dhikr__text is-quran ${riwaya === 'warsh' ? 'is-warsh' : ''}">${q.text.map((t, i) => `${esc(t)} <span class="ayah-no">${ar(q.a[i])}</span>`).join(' ')}</p>`;
@@ -354,6 +366,7 @@
       return `﴿${q.text.join(' ')}﴾\n[سورة ${v.surah}: ${q.a.length > 1 ? q.a[0] + '-' + q.a[q.a.length - 1] : q.a[0]}${riwaya === 'warsh' ? ' · رواية ورش' : ''}]`;
     }
     const x = itemById[card.dataset.id];
+    if (x.parts) return partsText(x) + (x.n > 1 ? `\n(${x.n} مرات)` : '') + (riwaya === 'warsh' ? '\n[الآيات برواية ورش]' : '');
     return x.quran ? `﴿${qv(x.quran).text.join(' ')}﴾\n[سورة ${x.quran.surah}]` : x.text + (x.n > 1 ? `\n(${x.n} مرات)` : '');
   }
   document.addEventListener('click', async ev => {
@@ -457,7 +470,7 @@
     });
     $$('.dhikr').forEach(el => {
       const x = itemById[el.dataset.id];
-      if (x && x.quran) $('.dhikr__text', el).outerHTML = dhikrTextHTML(x);
+      if (x && (x.quran || x.parts)) $('.dhikr__text', el).outerHTML = dhikrTextHTML(x);
     });
   });
 

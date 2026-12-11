@@ -51,7 +51,10 @@ def align(s):
 
 out = {}
 cache = {}
+SKIP = {'1:1', '27:30'}   # only used to take the basmala text (see build.py)
 for ref in ayat:
+    if ref in SKIP:
+        continue
     s, rng = ref.split(':')
     s = int(s)
     a1, a2 = (list(map(int, rng.split('-'))) + [None])[:2]
