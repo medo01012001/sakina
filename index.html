@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -32,6 +32,9 @@
   </a>
   <div class="top__date" id="hijri"></div>
   <div class="top__actions">
+    <button class="icon-btn" id="btn-reader" aria-label="اختيار القارئ">
+      <svg viewBox="0 0 24 24"><use href="#i-headphones"/></svg>
+    </button>
     <button class="icon-btn" id="btn-size" aria-label="حجم الخط"><span class="aa">أ<small>أ</small></span></button>
     <button class="icon-btn" id="btn-theme" aria-label="تبديل الوضع">
       <svg viewBox="0 0 24 24"><use href="#i-moon"/></svg>
@@ -120,6 +123,7 @@
       <circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
       <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
     </symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16" y="14" width="4.5" height="6.5" rx="1.6"/></g></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
     <symbol id="i-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M5 20h14M12 4v4M4.9 8.9l1.4 1.4M19.1 8.9l-1.4 1.4"/></g></symbol>
@@ -142,7 +146,7 @@
   </defs>
 </svg>
 
-<script src="js/data.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

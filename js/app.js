@@ -375,7 +375,17 @@
     }
   });
 
-  /* ---------- audio (Mishary Alafasy, everyayah) ---------- */
+  /* ---------- audio: Warsh recitations (everyayah, numbered like the displayed text) ---------- */
+  const READERS = [
+    { id: 'warsh/warsh_ibrahim_aldosary_128kbps', name: 'إبراهيم الدوسري' },
+    { id: 'warsh/warsh_yassin_al_jazaery_64kbps', name: 'ياسين الجزائري' },
+  ];
+  let reader = Math.min(store.get('reader', 0), READERS.length - 1);
+  $('#btn-reader').addEventListener('click', () => {
+    reader = (reader + 1) % READERS.length; store.set('reader', reader);
+    stopAudio();
+    toast('القارئ: ' + READERS[reader].name + ' · ورش');
+  });
   const audio = new Audio();
   audio.preload = 'none';
   let queue = [], playingBtn = null;
@@ -388,8 +398,9 @@
     if (playingBtn === btn) { stopAudio(); return; }
     stopAudio();
     const v = verseByRef[card.dataset.ref];
-    queue = v.a.map(a => `https://everyayah.com/data/Alafasy_128kbps/${pad(v.s)}${pad(a)}.mp3`);
+    queue = v.a.map(a => `https://everyayah.com/data/${READERS[reader].id}/${pad(v.s)}${pad(a)}.mp3`);
     playingBtn = btn; btn.classList.add('playing'); btn.innerHTML = icon('i-pause');
+    toast('برواية ورش · ' + READERS[reader].name);
     next();
   }
   function next() {
