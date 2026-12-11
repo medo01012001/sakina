@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سكينة — آيات لما تشعر به</title>
+<meta name="description" content="سكينة: آيات قرآنية مرتبة حسب ما تشعر به، وأذكار الصباح والمساء والنوم وبعد الصلاة وأدعية المناسبات.">
+<meta name="theme-color" content="#0c1517" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سكينة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg__pattern"></div>
+  <div class="bg__glow bg__glow--a"></div>
+  <div class="bg__glow bg__glow--b"></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="سكينة — الرئيسية">
+    <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#star8"/></svg>
+    <span class="brand__name">سكينة</span>
+  </a>
+  <div class="top__date" id="hijri"></div>
+  <div class="top__actions">
+    <button class="icon-btn" id="btn-size" aria-label="حجم الخط"><span class="aa">أ<small>أ</small></span></button>
+    <button class="icon-btn" id="btn-theme" aria-label="تبديل الوضع">
+      <svg viewBox="0 0 24 24"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section class="view is-active" id="v-home" data-view="home">
+    <div class="hero">
+      <div class="orb" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="hero__greet" id="greet"></p>
+      <h1 class="hero__title">بماذا يشعر <em>قلبك</em> الآن؟</h1>
+      <p class="hero__sub">اختر ما تحسّ به، وسنفتح لك آياتٍ تُؤنسك فيه.</p>
+    </div>
+
+    <div class="feel-grid" id="feel-grid"></div>
+
+    <a class="now-card" id="now-card" href="#/adhkar/morning"></a>
+
+    <article class="daily" id="daily"></article>
+  </section>
+
+  <!-- ADHKAR -->
+  <section class="view" id="v-adhkar" data-view="adhkar">
+    <div class="sect-head">
+      <h2>الأذكار والأدعية</h2>
+      <p>حصنك في يومك وليلتك</p>
+    </div>
+    <nav class="chips" id="adhkar-tabs" aria-label="أقسام الأذكار"></nav>
+    <div class="cat-head" id="cat-head"></div>
+    <div class="dhikr-list" id="dhikr-list"></div>
+  </section>
+
+  <!-- SAVED -->
+  <section class="view" id="v-saved" data-view="saved">
+    <div class="sect-head">
+      <h2>محفوظاتي</h2>
+      <p>الآيات والأذكار التي أحببتها</p>
+    </div>
+    <div class="saved-list" id="saved-list"></div>
+  </section>
+</main>
+
+<!-- EMOTION SHEET -->
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet__scrim" data-close></div>
+  <div class="sheet__panel" id="sheet-panel">
+    <div class="sheet__hero">
+      <button class="icon-btn sheet__back" data-close aria-label="رجوع">
+        <svg viewBox="0 0 24 24"><use href="#i-back"/></svg>
+      </button>
+      <div class="sheet__glyph" id="sheet-glyph"></div>
+      <h2 class="sheet__title" id="sheet-title"></h2>
+      <p class="sheet__line" id="sheet-line"></p>
+    </div>
+    <div class="sheet__body" id="sheet-body"></div>
+  </div>
+</div>
+
+<nav class="dock" aria-label="التنقل">
+  <a href="#/" class="dock__item is-active" data-tab="home">
+    <svg viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>مشاعري</span>
+  </a>
+  <a href="#/adhkar" class="dock__item" data-tab="adhkar">
+    <svg viewBox="0 0 24 24"><use href="#i-beads"/></svg><span>أذكاري</span>
+  </a>
+  <a href="#/saved" class="dock__item" data-tab="saved">
+    <svg viewBox="0 0 24 24"><use href="#i-bookmark"/></svg><span>محفوظاتي</span>
+  </a>
+  <span class="dock__pill" aria-hidden="true"></span>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="celebrate" id="celebrate" aria-hidden="true"></div>
+
+<footer class="credit">تطوير: المهدي وهبي · المصادر: المصحف برسم العثماني، وحصن المسلم</footer>
+
+<!-- ICONS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star8" viewBox="0 0 48 48">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"
+        d="M24 3l5.6 7.9 9.5-1.6-1.6 9.5L45 24l-7.9 5.6 1.6 9.5-9.5-1.6L24 45l-5.6-7.9-9.5 1.6 1.6-9.5L3 24l7.9-5.6-1.6-9.5 9.5 1.6z"/>
+      <circle cx="24" cy="24" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-sunset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M3 16h18M5 20h14M12 4v4M4.9 8.9l1.4 1.4M19.1 8.9l-1.4 1.4"/></g></symbol>
+    <symbol id="i-dawn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 17a5 5 0 0 1 10 0M3 17h18M12 3v6M9 6l3-3 3 3"/></g></symbol>
+    <symbol id="i-mosque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21v-7a6 6 0 0 1 12 0v7M3 21h18M12 3.5c1.2 1.2 1.2 3 0 4.5-1.2-1.5-1.2-3.3 0-4.5zM10 21v-3a2 2 0 0 1 4 0v3"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-crescent" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M15 3.5a8.5 8.5 0 1 0 5.5 14A7 7 0 0 1 15 3.5z"/><path d="M18 6.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></g></symbol>
+    <symbol id="i-beads" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path stroke-linecap="round" d="M12 17v4.5M10.5 21.5h3"/></g></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></symbol>
+    <symbol id="i-bookmark-f" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m5-5-5 5 5 5"/></symbol>
+  </defs>
+</svg>
+
+<script src="js/data.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
