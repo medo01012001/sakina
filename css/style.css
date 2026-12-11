@@ -1,4 +1,5 @@
 /* ============ سكينة — design system ============ */
+@font-face { font-family: "KFGQPC Warsh"; src: url("../fonts/warsh.woff2") format("woff2"); font-display: swap; }
 :root {
   --font-ui: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-display: "Reem Kufi", "IBM Plex Sans Arabic", sans-serif;
@@ -490,3 +491,11 @@ body.lock .toast { bottom: calc(30px + var(--safe-b)); }
   .brand__name { font-size: 1.3rem; }
   .brand__mark { width: 26px; height: 26px; }
 }
+
+/* riwaya toggle + Warsh text */
+.riwaya { width: auto; min-width: 54px; padding: 0 12px; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--gold); }
+.riwaya.flip { animation: flip .5s var(--spring); }
+@keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg) scale(.9); } 100% { transform: rotateX(0); } }
+.is-warsh { font-family: "KFGQPC Warsh", var(--font-quran); }
+.verse__text.is-warsh { line-height: 2.1; font-size: calc(var(--q-size) * 1.04); }
+.is-warsh .ayah-no { font-family: var(--font-ui); }

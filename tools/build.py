@@ -28,16 +28,28 @@ def surah_name(s):
     return re.sub(r'^سُورَةُ\s*', '', s)
 
 
+WARSH = json.load(io.open(os.path.join(HERE, 'warsh_map.json'), encoding='utf-8'))   # tools/warsh_map.py
+TIMING = json.load(io.open(os.path.join(HERE, 'timing.json'), encoding='utf-8'))      # tools/fetch_extra.py
+
+
+def times(read, s, nums):
+    t = {a: (st, en) for a, st, en in TIMING[read][str(s)]}
+    return [list(t[n]) for n in nums]
+
+
 def verse(ref):
     v = ayat[ref]
     s = ref.split(':')[0]
     nums = [n for n, _ in v['ayat']]
+    w = WARSH[ref]
     return {
         'ref': ref,
         's': int(s),
         'a': nums,
         'surah': surah_name(v['surah']),
         'text': [clean_ayah(n, t) for n, t in v['ayat']],
+        'th': times('30', s, nums),          # سعد الغامدي — حفص
+        'w': {'a': w['a'], 'text': w['text'], 't': times('80', s, w['a'])},   # ورش + عمر القزابري
     }
 
 
@@ -195,7 +207,7 @@ occasions = [
      'note': 'علّمه النبي ﷺ لعائشة رضي الله عنها لليلة القدر'},
     {'id': 'takbir', 'title': 'تكبيرات العيد والعشر', 'tag': 'ذو الحجة · العيدين', 'n': 1,
      'text': 'اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ'},
-    h(237, title='يوم عرفة', tag='٩ ذو الحجة',
+    h(237, title='يوم عرفة', tag='9 ذو الحجة',
       text='لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
       note='خير الدعاء دعاء يوم عرفة'),
     h(207, title='دعاء السفر', tag='مناسبات',

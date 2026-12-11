@@ -5,7 +5,7 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ar = n => Number(n).toLocaleString('ar-EG');
+  const ar = n => String(n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${id}"/></svg>`;
   const today = () => new Date().toLocaleDateString('en-CA');
@@ -54,9 +54,9 @@
   const now = new Date();
   let hijriMonth = null;
   try {
-    const f = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' });
+    const f = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
     $('#hijri').innerHTML = f.format(now).replace(/\s*هـ$/, '') + '<br>' +
-      now.toLocaleDateString('ar-MA', { weekday: 'long' });
+      now.toLocaleDateString('ar-MA-u-nu-latn', { weekday: 'long' });
     hijriMonth = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric' }).format(now);
   } catch {}
   const hr = now.getHours();
@@ -67,18 +67,23 @@
     hr < 20 ? 'مساءٌ هادئ' : 'ليلةٌ مطمئنة';
 
   /* ---------- rendering helpers ---------- */
+  /* riwaya: حفص (Tanzil text) or ورش (KFGQPC text, Madani count) */
+  let riwaya = store.get('riwaya', 'hafs') === 'warsh' ? 'warsh' : 'hafs';
+  const qv = v => riwaya === 'warsh' && v.w ? { text: v.w.text, a: v.w.a, t: v.w.t } : { text: v.text, a: v.a, t: v.th };
+  const ayahRange = a => a.length > 1 ? `الآيات ${ar(a[0])}–${ar(a[a.length - 1])}` : `الآية ${ar(a[0])}`;
+
   function verseHTML(v, opts = {}) {
     const hue = opts.hue ?? v.emo?.hue ?? 40;
     const saved = isSaved('v:' + v.ref);
+    const q = qv(v);
     let wi = 0;
-    const body = v.text.map((t, i) =>
-      t.split(' ').map(w => `<span class="w" style="--wi:${wi++}">${w}</span>`).join(' ') +
-      ` <span class="ayah-no w" style="--wi:${wi++}">${ar(v.a[i])}</span>`).join(' ');
-    const aRange = v.a.length > 1 ? `الآيات ${ar(v.a[0])}–${ar(v.a[v.a.length - 1])}` : `الآية ${ar(v.a[0])}`;
+    const body = q.text.map((t, i) =>
+      t.split(' ').filter(Boolean).map(w => `<span class="w" style="--wi:${wi++}">${w}</span>`).join(' ') +
+      ` <span class="ayah-no w" style="--wi:${wi++}">${ar(q.a[i])}</span>`).join(' ');
     return `<article class="verse" style="--h:${hue};--i:${opts.i ?? 0}" data-ref="${v.ref}">
-      <p class="verse__text">${body}</p>
+      <p class="verse__text ${riwaya === 'warsh' ? 'is-warsh' : ''}">${body}</p>
       <div class="verse__foot">
-        <span class="verse__ref">سورة <b>${esc(v.surah)}</b> · ${aRange}</span>
+        <span class="verse__ref">سورة <b>${esc(v.surah)}</b> · ${ayahRange(q.a)}</span>
         <button class="act act--play" data-act="play" aria-label="استماع">${icon('i-play')}</button>
         <button class="act" data-act="copy" aria-label="نسخ">${icon('i-copy')}</button>
         <button class="act" data-act="share" aria-label="مشاركة">${icon('i-share')}</button>
@@ -89,7 +94,8 @@
 
   function dhikrTextHTML(x) {
     if (x.quran) {
-      return `<p class="dhikr__text is-quran">${x.quran.text.map((t, i) => `${esc(t)} <span class="ayah-no">${ar(x.quran.a[i])}</span>`).join(' ')}</p>`;
+      const q = qv(x.quran);
+      return `<p class="dhikr__text is-quran ${riwaya === 'warsh' ? 'is-warsh' : ''}">${q.text.map((t, i) => `${esc(t)} <span class="ayah-no">${ar(q.a[i])}</span>`).join(' ')}</p>`;
     }
     let t = esc(x.text)
       .replace(/\*/g, '<span class="sep">۞</span>')
@@ -344,10 +350,11 @@
   function textOf(card) {
     if (card.classList.contains('verse')) {
       const v = verseByRef[card.dataset.ref];
-      return `﴿${v.text.join(' ')}﴾\n[سورة ${v.surah}: ${v.a.length > 1 ? v.a[0] + '-' + v.a[v.a.length - 1] : v.a[0]}]`;
+      const q = qv(v);
+      return `﴿${q.text.join(' ')}﴾\n[سورة ${v.surah}: ${q.a.length > 1 ? q.a[0] + '-' + q.a[q.a.length - 1] : q.a[0]}${riwaya === 'warsh' ? ' · رواية ورش' : ''}]`;
     }
     const x = itemById[card.dataset.id];
-    return x.quran ? `﴿${x.quran.text.join(' ')}﴾\n[سورة ${x.quran.surah}]` : x.text + (x.n > 1 ? `\n(${x.n} مرات)` : '');
+    return x.quran ? `﴿${qv(x.quran).text.join(' ')}﴾\n[سورة ${x.quran.surah}]` : x.text + (x.n > 1 ? `\n(${x.n} مرات)` : '');
   }
   document.addEventListener('click', async ev => {
     const btn = ev.target.closest('.act'); if (!btn) return;
@@ -375,41 +382,84 @@
     }
   });
 
-  /* ---------- audio: Warsh recitations (everyayah, numbered like the displayed text) ---------- */
-  const READERS = [
-    { id: 'warsh/warsh_ibrahim_aldosary_128kbps', name: 'إبراهيم الدوسري' },
-    { id: 'warsh/warsh_yassin_al_jazaery_64kbps', name: 'ياسين الجزائري' },
-  ];
-  let reader = Math.min(store.get('reader', 0), READERS.length - 1);
-  $('#btn-reader').addEventListener('click', () => {
-    reader = (reader + 1) % READERS.length; store.set('reader', reader);
-    stopAudio();
-    toast('القارئ: ' + READERS[reader].name + ' · ورش');
-  });
+  /* ---------- audio: whole-surah files + verse timings (mp3quran.net) ---------- */
+  const READERS = {
+    hafs: { name: 'سعد الغامدي', label: 'حفص', url: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/' },
+    warsh: { name: 'عمر القزابري', label: 'ورش', url: 'https://cdn.mp3quran.net/audio/omar-kazabri/r1/' },
+  };
   const audio = new Audio();
   audio.preload = 'none';
-  let queue = [], playingBtn = null;
+  let segs = [], segEnd = 0, playingBtn = null, tick = null;
   const pad = (n, l = 3) => String(n).padStart(l, '0');
   function stopAudio() {
-    audio.pause(); queue = [];
+    audio.pause(); segs = []; clearInterval(tick); tick = null;
     if (playingBtn) { playingBtn.classList.remove('playing'); playingBtn.innerHTML = icon('i-play'); playingBtn = null; }
+  }
+  function seekTo(sec) {
+    if (audio.readyState >= 1) audio.currentTime = sec;
+    else audio.addEventListener('loadedmetadata', () => { audio.currentTime = sec; }, { once: true });
+  }
+  function nextSeg() {
+    const sg = segs.shift();
+    if (!sg) { stopAudio(); return; }
+    segEnd = sg[1] - 120;
+    seekTo(sg[0] / 1000);
   }
   function playVerse(card, btn) {
     if (playingBtn === btn) { stopAudio(); return; }
     stopAudio();
     const v = verseByRef[card.dataset.ref];
-    queue = v.a.map(a => `https://everyayah.com/data/${READERS[reader].id}/${pad(v.s)}${pad(a)}.mp3`);
+    const q = qv(v);
+    if (!q.t || !q.t.length) return;
+    // contiguous ayahs play as one segment
+    segs = q.t.map(x => x.slice()).reduce((m, x) => {
+      const last = m[m.length - 1];
+      if (last && Math.abs(last[1] - x[0]) < 600) last[1] = x[1]; else m.push(x);
+      return m;
+    }, []);
+    const R = READERS[riwaya];
+    const src = R.url + pad(v.s) + '.mp3';
     playingBtn = btn; btn.classList.add('playing'); btn.innerHTML = icon('i-pause');
-    toast('برواية ورش · ' + READERS[reader].name);
-    next();
-  }
-  function next() {
-    if (!queue.length) { stopAudio(); return; }
-    audio.src = queue.shift();
+    toast('رواية ' + R.label + ' · ' + R.name);
+    if (!audio.src.endsWith(src)) audio.src = src;
+    nextSeg();
     audio.play().catch(() => { toast('تحتاج اتصالًا بالإنترنت للاستماع'); stopAudio(); });
+    tick = setInterval(() => {
+      if (!audio.paused && audio.currentTime * 1000 >= segEnd) nextSeg();
+    }, 80);
   }
-  audio.addEventListener('ended', next);
+  audio.addEventListener('ended', () => stopAudio());
   audio.addEventListener('error', () => { if (playingBtn) { toast('تعذّر تشغيل التلاوة'); stopAudio(); } });
+
+  /* ---------- riwaya toggle ---------- */
+  const rbtn = $('#btn-riwaya');
+  const paintRiwaya = () => {
+    rbtn.textContent = READERS[riwaya].label;
+    rbtn.setAttribute('aria-label', 'الرواية: ' + READERS[riwaya].label + '، اضغط للتبديل');
+  };
+  paintRiwaya();
+  rbtn.addEventListener('click', () => {
+    riwaya = riwaya === 'hafs' ? 'warsh' : 'hafs';
+    store.set('riwaya', riwaya);
+    stopAudio(); paintRiwaya();
+    rbtn.classList.remove('flip'); void rbtn.offsetWidth; rbtn.classList.add('flip');
+    vibrate(10);
+    toast('رواية ' + READERS[riwaya].label + ' · القارئ ' + READERS[riwaya].name);
+    // redraw every Quran passage on screen
+    $$('.verse').forEach(el => {
+      const v = verseByRef[el.dataset.ref]; if (!v) return;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = verseHTML(v, { hue: el.style.getPropertyValue('--h'), i: 0 });
+      const n = tmp.firstElementChild;
+      n.style.animation = 'none';
+      el.replaceWith(n);
+      requestAnimationFrame(() => n.classList.add('in'));
+    });
+    $$('.dhikr').forEach(el => {
+      const x = itemById[el.dataset.id];
+      if (x && x.quran) $('.dhikr__text', el).outerHTML = dhikrTextHTML(x);
+    });
+  });
 
   /* ---------- toast ---------- */
   let tt;

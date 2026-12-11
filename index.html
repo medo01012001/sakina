@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="preload" href="fonts/warsh.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 <div class="bg" aria-hidden="true">
@@ -32,9 +33,7 @@
   </a>
   <div class="top__date" id="hijri"></div>
   <div class="top__actions">
-    <button class="icon-btn" id="btn-reader" aria-label="اختيار القارئ">
-      <svg viewBox="0 0 24 24"><use href="#i-headphones"/></svg>
-    </button>
+    <button class="icon-btn riwaya" id="btn-riwaya" aria-label="الرواية">حفص</button>
     <button class="icon-btn" id="btn-size" aria-label="حجم الخط"><span class="aa">أ<small>أ</small></span></button>
     <button class="icon-btn" id="btn-theme" aria-label="تبديل الوضع">
       <svg viewBox="0 0 24 24"><use href="#i-moon"/></svg>
@@ -146,7 +145,7 @@
   </defs>
 </svg>
 
-<script src="js/data.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>
